@@ -7,8 +7,8 @@ import { issuesFor, eras, pre1960, type Issue } from "./localContent";
 // County hubs. Built from the covered places in each county: Census figures are combined across those places,
 // weighted by housing units (shares) or summed (counts). A county gets a page only when it has enough covered
 // places and people to be a real hub; smaller counties stay as groups on the state page.
-const MIN_PLACES = 3;
-const MIN_POP = 50_000;
+const MIN_PLACES = 4;
+const MIN_POP = 750_000;
 
 export type County = {
   slug: string;

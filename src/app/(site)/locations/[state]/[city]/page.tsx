@@ -182,17 +182,43 @@ export default async function CityPage({ params }: P) {
               </p>
             </div>
 
+            {c.water && (
+              <div className="card p-6">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal-tint text-teal-deep">
+                    <Icon name="drop" className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h2 className="text-xl font-semibold">Water quality & plumbing impact in {c.name}</h2>
+                    <p className="text-xs text-muted">Hardness levels & filtration recommendations</p>
+                  </div>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-muted">{link(c.water)}</p>
+              </div>
+            )}
+
+            {c.permits && (
+              <div className="card p-6">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal-tint text-teal-deep">
+                    <Icon name="shield" className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h2 className="text-xl font-semibold">Permits & code compliance in {c.name}</h2>
+                    <p className="text-xs text-muted">Licensed contractor standards & inspection guidelines</p>
+                  </div>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-muted">{link(c.permits)}</p>
+              </div>
+            )}
+
             <Glance
               title={`${c.name} at a glance`}
               items={[
                 ...(county ? [{ term: "County", detail: county }] : []),
-                ...(c.water ? [{ term: "Water", detail: c.water }] : []),
-                ...(c.curated === false
-                  ? nearby.length
-                    ? [{ term: "Nearest city pages", detail: nearby.map((n) => n.name).join(", ") }]
-                    : []
-                  : [{ term: "Permits", detail: c.permits ?? st.licensing }]),
-                { term: "ZIP codes", detail: c.zips.join(", ") },
+                ...(nearby.length ? [{ term: "Nearest covered cities", detail: nearby.map((n) => n.name).join(", ") }] : []),
+                { term: "Coverage area", detail: `${c.zips.length} ZIP codes` },
+                { term: "Dispatch hours", detail: "24/7 Emergency & scheduled service" },
               ]}
             />
 
