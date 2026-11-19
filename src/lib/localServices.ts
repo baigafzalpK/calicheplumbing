@@ -376,23 +376,25 @@ function withStateNote<T extends { sections: { heading: string; paras: string[] 
 }
 
 function formatCatTitle(name: string, label: string): string {
-  const base = `${name} in ${label}`;
-  const withSuffix = `${base} - 24/7 Plumber`;
-  return withSuffix.length <= 60 ? withSuffix : base;
+  const withSuffix = `${name} in ${label} | 24/7 Licensed Pros`;
+  if (withSuffix.length <= 60) return withSuffix;
+  const compact = `${name} in ${label} | 24/7 Service`;
+  return compact.length <= 60 ? compact : `${name} in ${label}`;
 }
 
 function formatCatDesc(name: string, label: string): string {
-  return `Reliable ${name.toLowerCase()} in ${label}. 24/7 emergency service, licensed local plumbers, clear quotes & fast dispatch. Call now for a free estimate!`.slice(0, 158);
+  return `Reliable ${name.toLowerCase()} in ${label}. Call (831) 257-8139 for 24/7 emergency service, licensed local plumbers & upfront flat rates. Fast dispatch today!`.slice(0, 158);
 }
 
 function formatLocalTitle(name: string, label: string): string {
-  const base = `${name} in ${label}`;
-  const withSuffix = `${base} - 24/7 Fast Service`;
-  return withSuffix.length <= 60 ? withSuffix : base;
+  const withSuffix = `${name} in ${label} | Fast 24/7 Service`;
+  if (withSuffix.length <= 60) return withSuffix;
+  const compact = `${name} in ${label} | 24/7 Plumber`;
+  return compact.length <= 60 ? compact : `${name} in ${label}`;
 }
 
 function formatLocalDesc(name: string, label: string): string {
-  return `Need ${name.toLowerCase()} in ${label}? 24/7 emergency service, licensed local plumbers, upfront pricing & fast dispatch. Call today for a free estimate!`.slice(0, 158);
+  return `Need ${name.toLowerCase()} in ${label}? Call (831) 257-8139 for 24/7 emergency service, licensed local plumbers & upfront quotes. Free estimates, fast local dispatch!`.slice(0, 158);
 }
 
 function categoryPage(ctx: Ctx, member: Def): Omit<LocalServicePage, "stateSlug" | "citySlug" | "updated"> {
@@ -404,7 +406,7 @@ function categoryPage(ctx: Ctx, member: Def): Omit<LocalServicePage, "stateSlug"
     slug: cat.slug,
     kind: "category",
     name: cat.name,
-    h1: `${cat.name} in ${ctx.label}`,
+    h1: `24/7 ${cat.name} in ${ctx.label}`,
     seoTitle: formatCatTitle(cat.name, ctx.label),
     metaDescription: formatCatDesc(cat.name, ctx.label),
     answer: `${cat.blurb} ${b.answer}`,
@@ -442,7 +444,7 @@ export function allLocalServicePages(cities: City[]): LocalServicePage[] {
         slug: sub.slug,
         kind: "service",
         name: svc.name,
-        h1: `${svc.name} in ${ctx.label}`,
+        h1: `Professional ${svc.name} in ${ctx.label}`,
         seoTitle: formatLocalTitle(svc.name, ctx.label),
         metaDescription: formatLocalDesc(svc.name, ctx.label),
         answer: b.answer,
@@ -481,7 +483,7 @@ export function localServicesForCity(c: City, peers?: City[]): LocalServicePage[
         slug: sub.slug,
         kind: "service",
         name: svc.name,
-        h1: `${svc.name} in ${ctx.label}`,
+        h1: `Professional ${svc.name} in ${ctx.label}`,
         seoTitle: formatLocalTitle(svc.name, ctx.label),
         metaDescription: formatLocalDesc(svc.name, ctx.label),
         answer: b.answer,

@@ -24,9 +24,11 @@ type P = { params: Promise<{ state: string }> };
 
 export async function generateMetadata({ params }: P) {
   const st = getStateView((await params).state)!;
+  const candidate = `Licensed Plumbers in ${st.name} | 24/7 Statewide Emergency Service`;
+  const title = candidate.length <= 60 ? candidate : `Plumbers in ${st.name} | 24/7 Licensed Service`;
   return pageMeta({
-    title: `Plumbers in ${st.name}: Licensing & Local Help`,
-    description: `Licensed plumbers in ${st.coveredPlaces.toLocaleString("en-US")} ${st.name} cities and towns. Who licenses plumbers, ${freezeLabel[st.freeze].toLowerCase()}, ${st.hardness === "varies" ? "local water" : `${st.hardness} water`} and housing age.`.slice(0, 158),
+    title,
+    description: `Find top-rated licensed plumbers across ${st.name}. Call (831) 257-8139 for fast 24/7 emergency service in ${st.coveredPlaces.toLocaleString("en-US")} cities. Upfront quotes & verified licenses!`.slice(0, 158),
     path: routes.state(st.slug),
   });
 }
@@ -101,14 +103,19 @@ export default async function StatePage({ params }: P) {
       <Hero
         crumbs={crumbs}
         eyebrow={`${st.region} · ${st.coveredPlaces.toLocaleString("en-US")} covered cities and towns`}
-        title={`Plumbers in ${st.name}`}
+        title={`Licensed 24/7 Plumbers in ${st.name}`}
         lead={
           <p>
             {st.curated?.intro ??
               `We connect ${st.name} homeowners with independent, licensed plumbers in ${st.coveredPlaces.toLocaleString("en-US")} cities and towns across ${st.coveredZips.toLocaleString("en-US")} ZIP codes. ${st.notes[0]}`}
           </p>
         }
-        facts={[freezeLabel[st.freeze], st.hardness === "varies" ? "Water varies by area" : `Generally ${st.hardness} water`]}
+        facts={[
+          "24/7 Statewide Coverage",
+          "Licensed & Insured Techs",
+          "Upfront Flat Rates",
+          freezeLabel[st.freeze],
+        ]}
         aside={
           <div className="rounded-2xl bg-ink-soft p-6 ring-1 ring-white/10">
             <ZipChecker dark />

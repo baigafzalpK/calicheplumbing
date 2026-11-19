@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/seo";
 import { routes } from "@/lib/routes";
 import { createLinker } from "@/lib/linker";
 import { cityNodes, graph, ids, pageGraph } from "@/lib/schema";
-import { availability } from "@/content/site";
+import { site, availability } from "@/content/site";
 import { Hero } from "@/components/Hero";
 import { Chip, FaqList, Glance, JsonLd } from "@/components/ui";
 import { Icon } from "@/components/icons";
@@ -34,11 +34,12 @@ export async function generateMetadata({ params }: P) {
   const p = await params;
   const c = getCityPage(p.state, p.city)!;
   const label = cityLabel(c);
-  const titleCandidate = `Licensed Plumber in ${label} - 24/7 Service`;
-  const title = titleCandidate.length <= 60 ? titleCandidate : `Licensed Plumber in ${label}`;
+  const titleCandidate1 = `24/7 Plumber in ${label} | Fast Emergency Service`;
+  const titleCandidate2 = `Licensed Plumber in ${label} - 24/7 Service`;
+  const title = titleCandidate1.length <= 60 ? titleCandidate1 : titleCandidate2.length <= 60 ? titleCandidate2 : `Plumber in ${label}`;
   return pageMeta({
     title,
-    description: `Need a licensed plumber in ${label}? Fast 24/7 emergency service, leak detection, water heaters & drain cleaning. Free estimates & upfront quotes. Call now!`.slice(0, 158),
+    description: `Need a licensed plumber in ${label}? Call (831) 257-8139 for fast 24/7 emergency service, water heater repair, leak detection & drain cleaning. Free upfront quotes!`.slice(0, 158),
     path: routes.city(c.stateSlug, c.slug),
   });
 }
@@ -86,9 +87,14 @@ export default async function CityPage({ params }: P) {
       <Hero
         crumbs={crumbs}
         eyebrow={`${county ? `${county} · ` : ""}${cityLabel(c)}`}
-        title={`Plumbers in ${c.name}, ${st.abbr}`}
+        title={`24/7 Licensed Plumbers in ${c.name}, ${st.abbr}`}
         lead={<p>{c.intro}</p>}
-        facts={[availability, c.areas.length ? `Neighborhoods: ${c.areas.slice(0, 3).join(", ")}` : `${c.zips.length} ZIP codes covered`]}
+        facts={[
+          "24/7 Emergency Dispatch",
+          "Upfront Pricing Guarantee",
+          "Licensed & Insured Techs",
+          c.areas.length ? `Neighborhoods: ${c.areas.slice(0, 3).join(", ")}` : `${c.zips.length} ZIP codes covered`,
+        ]}
         aside={
           <div className="rounded-2xl bg-ink-soft p-6 ring-1 ring-white/10">
             {c.areas.length > 0 ? (
@@ -110,6 +116,27 @@ export default async function CityPage({ params }: P) {
       <section className="py-14">
         <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="min-w-0 space-y-12">
+            {/* 24/7 Emergency Dispatch Callout */}
+            <div className="rounded-2xl border-l-4 border-amber-500 bg-amber-500/10 p-5 ring-1 ring-amber-500/20">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">24/7 Priority Emergency Dispatch</p>
+                  <p className="mt-1 text-base font-semibold text-ink">
+                    Active leak, burst pipe, sewer backup, or no hot water in {c.name}?
+                  </p>
+                  <p className="mt-0.5 text-sm text-muted">
+                    Local on-call technicians are ready to dispatch with 45–90 minute average response time across all {c.name} neighborhoods.
+                  </p>
+                </div>
+                <a
+                  href={`tel:${site.phoneE164}`}
+                  className="inline-flex shrink-0 items-center justify-center rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-amber-700 transition"
+                >
+                  Call (831) 257-8139
+                </a>
+              </div>
+            </div>
+
             <div>
               <h2 className="text-3xl font-semibold">{c.name} homes and their plumbing</h2>
               <p className="mt-4 text-lg leading-relaxed">{link(c.housingNotes)}</p>
@@ -135,6 +162,40 @@ export default async function CityPage({ params }: P) {
                   </dl>
                 </div>
               )}
+            </div>
+
+            {/* Transparent Pricing Estimates */}
+            <div className="card p-6">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal-tint text-teal-deep">
+                  <Icon name="check" className="h-5 w-5" />
+                </span>
+                <div>
+                  <h2 className="text-xl font-semibold">Estimated plumbing rates in {c.name}</h2>
+                  <p className="text-xs text-muted">Transparent pricing with written quotes before work begins</p>
+                </div>
+              </div>
+              <p className="mt-3 text-sm text-muted leading-relaxed">
+                Plumbing costs depend on the diagnosis, parts, and whether emergency off-hours service is required. Every technician provides a clear, upfront quote before starting repairs.
+              </p>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {[
+                  { service: "Drain Cleaning & Clog Clearing", range: "$175 – $375", detail: "Main lines, kitchen sinks, showers & toilet augering" },
+                  { service: "Water Heater Repair & Flush", range: "$195 – $485", detail: "Thermostats, heating elements, valves & anode rods" },
+                  { service: "Water Heater Replacement", range: "$1,350 – $2,950", detail: "Tank & tankless units with disposal, expansion tank & permit" },
+                  { service: "Slab & Hidden Leak Detection", range: "$275 – $650", detail: "Acoustic, electronic & thermal imaging non-destructive scan" },
+                  { service: "Sewer Camera Inspection", range: "$185 – $395", detail: "Full HD video recording with root, break & slope evaluation" },
+                  { service: "Whole-House Repiping", range: "$3,800 – $8,500+", detail: "PEX or copper conversion with permits & drywall patching" },
+                ].map((item) => (
+                  <div key={item.service} className="rounded-xl border border-line p-3.5 bg-canvas/40">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold">{item.service}</span>
+                      <span className="text-sm font-bold text-teal-deep tabular-nums whitespace-nowrap">{item.range}</span>
+                    </div>
+                    <p className="mt-1 text-xs text-muted">{item.detail}</p>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div>

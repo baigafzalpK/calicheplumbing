@@ -25,9 +25,11 @@ type P = { params: Promise<{ state: string; county: string }> };
 export async function generateMetadata({ params }: P) {
   const p = await params;
   const c = getCounty(p.state, p.county)!;
+  const candidate = `24/7 Plumbers in ${c.name}, ${c.state.abbr} | Fast Emergency Service`;
+  const title = candidate.length <= 60 ? candidate : `Plumbers in ${c.name}, ${c.state.abbr} - 24/7`;
   return pageMeta({
-    title: `Plumbers in ${c.name}, ${c.state.abbr}`,
-    description: `Licensed plumbers in ${c.places.length} ${c.name} cities and towns. Local housing age, heating fuel, common plumbing problems and who licenses plumbers in ${c.state.name}.`.slice(0, 158),
+    title,
+    description: `Need a licensed plumber in ${c.name}, ${c.state.abbr}? Call (831) 257-8139 for 24/7 emergency dispatch, leak repair, water heaters & drains. Free upfront estimates!`.slice(0, 158),
     path: routes.county(c.stateSlug, c.slug),
   });
 }
@@ -73,8 +75,9 @@ export default async function CountyPage({ params }: P) {
       <Hero
         crumbs={crumbs}
         eyebrow={`${st.name} · ${c.places.length} covered places · ${c.zips} ZIP codes`}
-        title={`Plumbers in ${c.name}, ${st.abbr}`}
+        title={`24/7 Licensed Plumbers in ${c.name}, ${st.abbr}`}
         lead={<p>{c.intro}</p>}
+        facts={["24/7 Emergency Dispatch", "Upfront Pricing Guarantee", "Licensed & Insured Techs", `${c.zips} ZIP codes covered`]}
         aside={
           <div className="rounded-2xl bg-ink-soft p-6 ring-1 ring-white/10">
             <ZipChecker dark />

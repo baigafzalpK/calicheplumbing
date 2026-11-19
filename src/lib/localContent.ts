@@ -144,6 +144,18 @@ function faqsFor(name: string, label: string, p: PlaceProfile, f: StateFact): Fa
       a: `Sudden water pressure loss typically stems from a failed pressure-reducing valve (PRV), a hidden slab leak, a partially closed shutoff valve, or municipal utility repairs. In older neighborhoods with pre-1970 construction (${pct(pre1960(p) + p.built.y1960_79)} of local housing), mineral tuberculation inside galvanized steel pipes can also throttle water flow. A licensed plumber can gauge your static pressure and pinpoint the restriction.`,
     },
   ];
+  faqs.push({
+    q: `How much do plumbers charge in ${name}?`,
+    a: `Plumbing rates in ${name} depend on the issue: standard drain cleaning or minor leak repairs typically run $175 to $375, while water heater replacements and sewer line fixes range from $1,350 to $3,500+. Every service call begins with an on-site evaluation and a clear, written flat-rate quote before any work starts—with no hidden travel fees.`,
+  });
+  faqs.push({
+    q: `Are plumbers dispatched in ${name} licensed and insured?`,
+    a: `Yes. All technicians connected through our network in ${name} and throughout ${f.name} maintain active state plumbing licenses, full liability insurance, and worker's compensation coverage. All installations comply with local municipal building and plumbing codes.`,
+  });
+  faqs.push({
+    q: `Do you provide plumbing services on weekends and holidays in ${name}?`,
+    a: `Yes, emergency plumbing teams are on standby 24/7/365 across ${name} and surrounding ZIP codes. For burst pipes, sewer backups, gas leaks, or water heater failures, call (831) 257-8139 anytime for immediate dispatch.`,
+  });
   const fuel = p.heat.gas >= p.heat.electric ? "utility gas" : "electricity";
   faqs.push({
     q: `Are water heaters in ${name} usually gas or electric?`,
@@ -171,19 +183,19 @@ export function composeCity(
   const near = ctx.nearbyNames.slice(0, 3).map((n) => n.name);
 
   const intro = [
-    `${raw.name}${county ? ` is in ${county}, ${f.name}` : `, ${f.name}`}. About ${approx(p.pop)} people live in the ${zipWord} we cover here, in roughly ${approx(p.units)} homes${p.detached != null ? `, ${pct(p.detached)} of them single-family detached houses` : ""}.`,
-    `The biggest share of the housing was built ${d.key === "y2000p" ? "in 2000 or later" : d.key === "pre1940" ? "before 1940" : `between ${d.label.replace("–", " and ")}`} (${pct(d.share)}), and that age decides most of what goes wrong with the plumbing.`,
-    `Local service is dispatched 24 hours a day, 7 days a week for burst pipes, water heater failures, slab leaks, and sewer main emergencies, with upfront pricing and verified state-licensed plumbers.`,
+    `${raw.name}${county ? ` is located in ${county}, ${f.name}` : `, ${f.name}`}. About ${approx(p.pop)} residents live across the ${zipWord} we cover, spanning roughly ${approx(p.units)} homes${p.detached != null ? `, ${pct(p.detached)} of them single-family detached properties` : ""}.`,
+    `The largest share of residential properties was built ${d.key === "y2000p" ? "in 2000 or later" : d.key === "pre1940" ? "before 1940" : `between ${d.label.replace("–", " and ")}`} (${pct(d.share)}), which directly influences the most frequent plumbing vulnerabilities in the area.`,
+    `Local service is on call 24 hours a day, 7 days a week for immediate emergency response—including burst pipes, main line clogs, water heater leaks, and sewer backups. Every dispatch connects you with verified state-licensed plumbers who provide upfront written estimates before any work begins.`,
   ].join(" ");
 
   const housingNotes = [
-    `Here is how ${raw.name}'s homes break down by year built, based on Census estimates for the covered ZIP codes: ${eras(p).map((e) => `${e.label.toLowerCase()} ${pct(e.share)}`).join(", ")}.`,
+    `According to Census ACS 5-year data for covered ZIP codes in ${raw.name}, local housing construction spans: ${eras(p).map((e) => `${e.label.toLowerCase()} (${pct(e.share)})`).join(", ")}.`,
     pre1960(p) >= 25
-      ? "With over a quarter of homes built before 1960, galvanized steel supply lines that corrode internally and clay or cast iron sewer pipes prone to root intrusion are everyday service calls. Water pressure drop-offs and discolored water frequently signal the need for partial or whole-house repiping."
+      ? "Older neighborhoods frequently have original galvanized iron pipes that corrode internally, reducing water volume and producing discolored rusty water, alongside clay or cast iron sewer laterals susceptible to root infiltration. Homeowners experiencing recurring drain backups or low flow often benefit from professional camera scoping or repiping."
       : p.built.y2000p >= 35
-        ? "With over a third of residential construction dating from 2000 onward, supply piping is predominantly modern PEX or CPVC. Plumbing service in these newer builds focuses on tank and tankless water heater maintenance, thermal expansion tanks, pressure-reducing valves (PRVs), and modern fixture installations."
-        : "The majority of housing dates from the 1960s to 1990s—an era where original copper plumbing, vintage cast iron drain stacks, and first-generation PRVs have reached the end of their design life. Plumbing calls in these neighborhoods routinely involve fixture upgrades, drain line clearing, and proactive valve replacements.",
-    near.length ? `Neighboring service corridors including ${near.join(", ")} are fully covered with identical emergency dispatch.` : "",
+        ? "With more than a third of homes built in 2000 or later, supply plumbing is mostly modern PEX or CPVC. Routine service calls in these newer builds typically center on water heater maintenance (tanks approaching their 8–12 year lifespan), thermal expansion tanks, pressure-reducing valves (PRVs), and whole-home filtration systems."
+        : "Most homes date from the 1960s to 1990s—an era where original copper supply lines, cast iron drain stacks, and pressure regulators are now reaching the end of their operational lifespan. Frequent calls involve pinhole leak repairs, shutoff valve replacements, and drain line servicing.",
+    near.length ? `Emergency plumbing crews are positioned to service ${raw.name} and surrounding communities such as ${near.join(", ")} with rapid 45–90 minute average dispatch times.` : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -197,7 +209,7 @@ export function composeCity(
           ? `Water in ${f.name} is moderately hard (3.5–7 grains per gallon). Mineral spotting is common on glassware and shower enclosures. Routine water heater flushes help prevent sediment accumulation.`
           : `Water in ${f.name} is naturally soft (under 3.5 grains per gallon). Mineral scale is minimal, though plumbing lines should be monitored for neutral pH to prevent pinhole corrosion in copper piping.`;
 
-  const permitsDesc = `${f.licensing} In ${raw.name}${county ? ` and throughout ${county}` : ""}, permits and code inspections are typically mandated by local municipal building departments for water heater replacements, whole-home repiping, sewer line replacements, and gas line modifications. Licensed plumbing contractors pull all required permits to guarantee insurance compliance and municipal code adherence.`;
+  const permitsDesc = `${f.licensing} In ${raw.name}${county ? ` and throughout ${county}` : ""}, permits and code inspections are typically mandated by municipal building inspection departments for water heater installations, whole-home repiping, sewer lateral replacements, and gas line modifications. All contracted plumbers pull required permits and schedule inspections to ensure complete homeowner protection, insurance compliance, and local plumbing code adherence.`;
 
   const popular = [...new Set([...issues.map((i) => i.service), "water-heater-replacement", "drain-cleaning", "main-water-line-repair", "sewer-line-repair"])].slice(0, 8);
 
