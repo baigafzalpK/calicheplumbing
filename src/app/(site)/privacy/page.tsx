@@ -21,6 +21,8 @@ export default function Privacy() {
       <p>If you agree on the form, we and the contractors may call or text you about your request, including by automated means. Consent isn't required to buy anything. Reply STOP to opt out of texts.</p>
       <h2>Cookies and analytics</h2>
       <p>We store attribution details in your browser for 30 days. If analytics are enabled, we use Google Tag Manager and Google Analytics, subject to your consent choices.</p>
+      <h2>Advertising cookies</h2>
+      <p>This site uses Google AdSense to show ads. Google and its partners use cookies, including the DoubleClick cookie, to serve ads based on your visits to this and other websites. You can opt out of personalised advertising in Google Ads Settings, and you can opt out of some third-party vendors' use of cookies for personalised advertising at aboutads.info.</p>
       <h2>Your choices</h2>
       <p>To ask what we hold about you, or to have it deleted, contact us{site.email ? ` at ${site.email}` : " using the phone number on this site"}.</p>
     </SimplePage>
