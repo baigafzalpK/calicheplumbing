@@ -8,8 +8,34 @@ const config: NextConfig = {
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"], deviceSizes: [390, 640, 828, 1080, 1280, 1600] },
   async redirects() {
-    // www/apex canonical host is handled by Vercel domain settings (a code redirect here caused a loop).
-    return redirects;
+    // Canonical host is www on Cloudflare. Apex and the blog subdomain serve the same
+    // Worker, so send them (and plain http) to https://www in one hop. Host/proto
+    // conditions only match the non-canonical variants, so www https never loops.
+    // Belt-and-braces alternative: Cloudflare Always Use HTTPS + Bulk Redirects.
+    const canonicalHost = [
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "calicheplumbing.com" }],
+        destination: "https://www.calicheplumbing.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "blog.calicheplumbing.com" }],
+        destination: "https://www.calicheplumbing.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [
+          { type: "host" as const, value: "www.calicheplumbing.com" },
+          { type: "header" as const, key: "x-forwarded-proto", value: "http" },
+        ],
+        destination: "https://www.calicheplumbing.com/:path*",
+        permanent: true,
+      },
+    ];
+    return [...canonicalHost, ...redirects];
   },
   async headers() {
     return [
