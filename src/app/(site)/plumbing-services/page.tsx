@@ -29,7 +29,7 @@ export default function ServicesHub() {
         crumbs={crumbs}
         eyebrow="Plumbing services"
         title="Plumbing services, explained"
-        lead={<p>Nine categories, 23 services, each explained with the signs, the process and what drives cost. Pick a service, or call and describe the problem.</p>}
+        lead={<p>Ten categories, 26 services, each explained with the signs, the process and what drives cost. Pick a service, or call and describe the problem.</p>}
         facts={[availability, "Licensed local contractors"]}
         photo={photos.plumber}
       />
