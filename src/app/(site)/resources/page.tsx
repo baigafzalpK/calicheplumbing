@@ -9,7 +9,7 @@ import { CtaBand } from "@/components/CtaBand";
 
 const title = "Plumbing Guides for Homeowners";
 const description =
-  "Plain-language plumbing guides: high water bills, slab leaks, hard water, polybutylene, water heaters, pressure, frozen backflows, burst pipes and gas.";
+  "Plain-language plumbing guides: what affects a plumber's quote, water heater, sewer and drain cost factors, high water bills, slab leaks, hard water, polybutylene, pressure, burst pipes and gas.";
 const path = routes.resources();
 
 export const metadata = pageMeta({ title, description, path });
