@@ -84,7 +84,7 @@ export const servicesMore: Service[] = [
     status: "PUBLISHED",
     seoTitle: "Water Pressure Regulator (PRV) Replacement Near Me",
     metaDescription:
-      "Failing pressure regulator valve? Stop banging pipes, running toilets & leaking water heaters with professional PRV replacement. Fast service & clear quotes.",
+      "Failing pressure regulator valve? Banging pipes, running toilets and leaking water heaters are signs. How PRV testing and replacement work, and cost factors.",
     h1: "Pressure regulator (PRV) replacement",
     answer:
       "A pressure reducing valve (PRV) near where the main line enters the house lowers city pressure to a safe household level, typically set between 50 and 70 psi. When it fails, pressure climbs and stresses every fixture, supply line and appliance. A plumber tests the pressure, then replaces and sets the valve.",
@@ -121,9 +121,9 @@ export const servicesMore: Service[] = [
     shortName: "Main water line",
     category: "pressure-supply",
     status: "PUBLISHED",
-    seoTitle: "Main Water Line Repair Near Me - Trenchless & Replacement",
+    seoTitle: "Main Water Line Repair: Leak Signs & Replacement",
     metaDescription:
-      "Fast main water line repair & replacement near you. Licensed contractors for yard leaks, low water pressure & trenchless line replacement. Free estimates!",
+      "Main water line repair explained: yard leaks, low pressure, locating the line, trenchless options and the factors that affect the quote.",
     h1: "Main water line repair and replacement",
     answer:
       "The main water line (service line) runs from the utility's meter or curb stop to your house, and in most places the homeowner owns that section. When it leaks, you'll often see a wet spot in the yard, low pressure or a spinning meter. A plumber locates the leak, digs or bores to it, and repairs or replaces the line.",
@@ -227,9 +227,9 @@ export const servicesMore: Service[] = [
     name: "Drain Cleaning",
     category: "drains-sewer",
     status: "PUBLISHED",
-    seoTitle: "Emergency Drain Cleaning Near Me - 24/7 Clog Removal",
+    seoTitle: "Drain Cleaning: Clog Causes, Cabling & Hydro-Jetting",
     metaDescription:
-      "Fast 24/7 emergency drain cleaning near you. Clearing clogged sinks, toilets, main sewer lines & floor drains with motorized snakes & hydro-jetting. Call now!",
+      "Drain cleaning explained: clogged sinks, toilets, main sewer lines and floor drains, cabling vs hydro-jetting, and the factors that affect the quote.",
     h1: "Drain cleaning",
     answer:
       "Drain cleaning clears a blocked or slow drain with a drain cable (snake) or a high-pressure water jet. Grease in kitchen lines, roots in clay sewers, and scale and rust in older cast iron are the most common causes. When clogs keep coming back, a camera inspection shows why.",
@@ -265,9 +265,9 @@ export const servicesMore: Service[] = [
     shortName: "Camera inspection",
     category: "drains-sewer",
     status: "PUBLISHED",
-    seoTitle: "Sewer Camera Inspection Near Me - HD Video Scope",
+    seoTitle: "Sewer Camera Inspection: What the Video Shows",
     metaDescription:
-      "HD sewer camera inspection near you. Locate tree roots, cracked pipes, clogs & bellies with real-time video diagnostics. Licensed plumbers & clear reports.",
+      "Sewer camera inspection explained: roots, cracks, clogs and bellies on video, locating defects from the surface, and when it is worth doing.",
     h1: "Sewer camera inspection",
     answer:
       "A sewer camera inspection runs a waterproof camera through the drain line to show its condition: cracks, roots, bellies, scale and separated joints. It's the right step for recurring clogs and a smart one before buying an older home.",
@@ -298,9 +298,9 @@ export const servicesMore: Service[] = [
     name: "Sewer Line Repair",
     category: "drains-sewer",
     status: "PUBLISHED",
-    seoTitle: "Sewer Line Repair Near Me - 24/7 Trenchless & Pipe Lining",
+    seoTitle: "Sewer Line Repair: Trenchless, Lining & Replacement",
     metaDescription:
-      "Find licensed sewer line repair contractors near you. 24/7 emergency service, camera inspections, trenchless pipe lining & full replacements. Free estimates!",
+      "Sewer line repair explained: camera diagnosis first, then trenchless pipe lining, pipe bursting or full replacement. Signs and cost factors.",
     h1: "Sewer line repair and replacement",
     answer:
       "Sewer line repair fixes the pipe that carries waste from the house to the city sewer or septic tank. Depending on what the camera shows, that can be a spot repair, trenchless lining or pipe bursting, or open-trench replacement.",
@@ -331,9 +331,9 @@ export const servicesMore: Service[] = [
     name: "Gas Line Repair",
     category: "gas-lines",
     status: "PUBLISHED",
-    seoTitle: "Gas Line Repair Near Me - 24/7 Emergency Gas Plumbers",
+    seoTitle: "Gas Line Repair: Leak Signs, Testing & Next Steps",
     metaDescription:
-      "Emergency gas line repair & installation near you. Certified plumbers for gas leaks, pressure testing, new appliance lines & safety shutoffs. 24/7 dispatch.",
+      "Gas line repair explained: if you smell gas, leave and call the utility first. Then pressure testing, leak repair, new appliance lines and shutoffs.",
     h1: "Gas line repair and installation",
     answer:
       "Gas line repair covers leaks and damaged pipe from the meter to your appliances. It also includes new lines for ranges, grills, fire pits and pool heaters. If you smell gas, leave the house first and call your gas utility or 911 from outside. A plumber repairs the line and pressure-tests it before gas is restored.",
@@ -367,7 +367,7 @@ export const servicesMore: Service[] = [
     status: "PUBLISHED",
     seoTitle: "Gas Appliance Hookup Near Me - Ranges, Dryers & Grills",
     metaDescription:
-      "Professional gas appliance hookup services near you. Gas ranges, dryers, generators, outdoor kitchens & fire pits connected safely to code. Fast estimates!",
+      "Gas appliance hookups explained: ranges, dryers, generators, outdoor kitchens and fire pits connected to code, with line sizing and shutoffs.",
     h1: "Gas appliance hookups",
     answer:
       "A gas appliance hookup connects a range, dryer, grill, fire pit or heater to your gas supply with an accessible shutoff valve, a rated connector and, where required, a sediment trap, then leak-tests every joint.",

@@ -13,7 +13,8 @@ export type CategorySlug =
   | "irrigation-backflow"
   | "drains-sewer"
   | "gas-lines"
-  | "freeze-flood";
+  | "freeze-flood"
+  | "fixtures";
 
 export type Category = {
   slug: CategorySlug;
@@ -135,7 +136,7 @@ export type Article = {
   title: string;
   seoTitle: string;
   metaDescription: string;
-  category: "Hard water" | "Leaks" | "Water heaters" | "Pipes" | "Outdoor" | "Drains" | "Emergencies";
+  category: "Hard water" | "Leaks" | "Water heaters" | "Pipes" | "Outdoor" | "Drains" | "Emergencies" | "Costs";
   status: Status;
   answer: string;
   sections: { heading: string; body: string[]; list?: string[] }[];

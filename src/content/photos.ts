@@ -31,6 +31,7 @@ export const categoryPhotos: Record<CategorySlug, Photo> = {
   "drains-sewer": photos.drain,
   "gas-lines": photos.gas,
   "freeze-flood": photos.wrench,
+  fixtures: photos.faucet,
 };
 
 export const servicePhotoOverrides: Record<string, Photo> = {
@@ -47,4 +48,5 @@ export const guidePhotos: Record<Article["category"], Photo> = {
   Outdoor: photos.sprinkler,
   Drains: photos.drain,
   Emergencies: photos.wrench,
+  Costs: photos.plumber,
 };

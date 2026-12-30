@@ -246,9 +246,9 @@ export const cityServices: CityService[] = [
     serviceSlug: "slab-leak-repair",
     status: "PUBLISHED",
     h1: "Slab leak repair in Phoenix",
-    seoTitle: "Slab Leak Repair in Phoenix, AZ - 24/7 Fast PEX Reroutes",
+    seoTitle: "Slab Leak Repair in Phoenix, AZ | Reroutes & Repipes",
     metaDescription:
-      "Phoenix slab leak repair & detection. Non-invasive acoustic locating, overhead PEX attic reroutes & licensed contractors. Free estimates & 24/7 dispatch.",
+      "Slab leak repair in Phoenix explained: acoustic locating, overhead PEX attic reroutes and when a repipe makes sense for Valley homes.",
     answer:
       "Phoenix slab leaks are most often on copper hot-water lines under the concrete. Most Phoenix plumbers recommend rerouting the line through the attic rather than breaking the floor, especially in homes that have already had one leak.",
     localAngle: [
@@ -267,7 +267,7 @@ export const cityServices: CityService[] = [
     h1: "Water softener installation in Scottsdale",
     seoTitle: "Water Softener Installation in Scottsdale, AZ - Hard Water",
     metaDescription:
-      "Water softener installation in Scottsdale, AZ. Protect tankless heaters, glass showers & luxury fixtures from hard water scale. Call for a free estimate!",
+      "Water softener installation in Scottsdale, AZ. Protect tankless heaters, glass showers and fixtures from hard water scale. Sizing and cost factors.",
     answer:
       "Scottsdale homes use softeners mainly to protect tankless heaters, glass showers and high-end fixtures from hard-water scale. Many homes built since the 1990s have a softener loop already plumbed in the garage.",
     localAngle: [
@@ -286,7 +286,7 @@ export const cityServices: CityService[] = [
     h1: "Repiping in Sun City West",
     seoTitle: "Repiping in Sun City West, AZ - Polybutylene Replacement",
     metaDescription:
-      "Whole-house repiping in Sun City West, AZ. Replace failing gray polybutylene pipe with durable PEX under Maricopa County permits. Free estimates & quotes.",
+      "Whole-house repiping in Sun City West, AZ. Replace failing gray polybutylene pipe with durable PEX under Maricopa County permits. Process and cost factors.",
     answer:
       "Sun City West was built mostly from 1978 into the late 1990s, which overlaps the years polybutylene was widely used. Many homes there have been or are being repiped with PEX, under Maricopa County permits because the community is unincorporated.",
     localAngle: [

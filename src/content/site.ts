@@ -32,7 +32,7 @@ export const site = {
 
 export const availability = site.emergency247
   ? "Emergency calls answered 24/7"
-  : "Same-day service when a plumber is available";
+  : "Call to check plumber availability in your ZIP code";
 
 export const BRAND_PROMISE =
   "One call connects you with an independent, licensed plumber who works your area.";

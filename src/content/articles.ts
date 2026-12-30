@@ -1,4 +1,5 @@
 import type { Article } from "./types";
+import { costArticles } from "./articlesCost";
 
 const P = "2026-09-27";
 
@@ -307,7 +308,7 @@ export const articles: Article[] = [
     title: "Is my water pressure too high? How to test it and why it matters",
     seoTitle: "Is My Water Pressure Too High? How to Test It",
     metaDescription:
-      "High water pressure wears out fixtures, supply lines and appliances. How to test it with a $10 gauge and what to do if your PRV has failed.",
+      "High water pressure wears out fixtures, supply lines and appliances. How to test it with an inexpensive pressure gauge and what to do if your PRV has failed.",
     category: "Pipes",
     status: "PUBLISHED",
     answer:
@@ -468,6 +469,7 @@ export const articles: Article[] = [
     updated: "2026-10-05",
     reviewedBy: null,
   },
+  ...costArticles,
 ];
 
 export const publishedArticles = articles.filter((a) => a.status === "PUBLISHED");

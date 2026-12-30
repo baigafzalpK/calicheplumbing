@@ -2,10 +2,10 @@ import type { Faq, LandingPage, Review } from "./types";
 
 // Content dates for sitemap lastmod. Never the build time.
 export const dates = {
-  site: "2026-10-05",
-  services: "2026-10-05",
-  locations: "2026-10-05",
-  guides: "2026-10-05",
+  site: "2026-12-30",
+  services: "2026-12-30",
+  locations: "2026-12-30",
+  guides: "2026-12-30",
   legal: "2026-09-27",
 };
 
@@ -58,7 +58,7 @@ export const landingPages: LandingPage[] = [
     service: "water-heater-replacement",
     canonical: "/plumbing-services/water-heater-replacement/",
     headline: "No hot water? Get a water heater plumber",
-    sub: "Leaking tank, rusty water or a heater that quit. Get connected with a licensed plumber for repair or same-day replacement where stock allows.",
+    sub: "Leaking tank, rusty water or a heater that quit. Get connected with a licensed plumber for repair or replacement; timing depends on the plumber's schedule and stock.",
     bullets: ["Gas, electric and tankless", "Code items handled: expansion tank, pan, venting", "Independent, licensed local contractors"],
     signs: ["Water around the tank", "Rusty or lukewarm water", "Rumbling or popping"],
     expect: ["A quick call about the heater's age, fuel and location", "A plumber serving your ZIP", "A quote before any work"],
