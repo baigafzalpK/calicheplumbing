@@ -34,12 +34,12 @@ export async function generateMetadata({ params }: P) {
   const p = await params;
   const c = getCityPage(p.state, p.city)!;
   const label = cityLabel(c);
-  const titleCandidate1 = `24/7 Plumber in ${label} | Fast Emergency Service`;
-  const titleCandidate2 = `Licensed Plumber in ${label} - 24/7 Service`;
+  const titleCandidate1 = `Plumber in ${label} | Local Plumbing Help`;
+  const titleCandidate2 = `Plumbers in ${label} | Leaks, Drains & Heaters`;
   const title = titleCandidate1.length <= 60 ? titleCandidate1 : titleCandidate2.length <= 60 ? titleCandidate2 : `Plumber in ${label}`;
   return pageMeta({
     title,
-    description: `Need a licensed plumber in ${label}? Call (831) 257-8139 for fast 24/7 emergency service, water heater repair, leak detection & drain cleaning. Free upfront quotes!`.slice(0, 158),
+    description: `We connect ${label} homeowners with independent, licensed plumbers for leaks, water heaters, drains and sewer lines. Call (831) 257-8139 or check your ZIP code.`.slice(0, 158),
     path: routes.city(c.stateSlug, c.slug),
   });
 }
@@ -87,12 +87,12 @@ export default async function CityPage({ params }: P) {
       <Hero
         crumbs={crumbs}
         eyebrow={`${county ? `${county} · ` : ""}${cityLabel(c)}`}
-        title={`24/7 Licensed Plumbers in ${c.name}, ${st.abbr}`}
+        title={`Plumbers in ${c.name}, ${st.abbr}`}
         lead={<p>{c.intro}</p>}
         facts={[
-          "24/7 Emergency Dispatch",
-          "Upfront Pricing Guarantee",
-          "Licensed & Insured Techs",
+          "Independent, licensed local plumbers",
+          "Written quote from the plumber before work",
+          "Emergency calls answered 24/7",
           c.areas.length ? `Neighborhoods: ${c.areas.slice(0, 3).join(", ")}` : `${c.zips.length} ZIP codes covered`,
         ]}
         aside={
@@ -116,16 +116,16 @@ export default async function CityPage({ params }: P) {
       <section className="py-14">
         <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="min-w-0 space-y-12">
-            {/* 24/7 Emergency Dispatch Callout */}
+            {/* Emergency callout */}
             <div className="rounded-2xl border-l-4 border-amber-500 bg-amber-500/10 p-5 ring-1 ring-amber-500/20">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">24/7 Priority Emergency Dispatch</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Plumbing emergency?</p>
                   <p className="mt-1 text-base font-semibold text-ink">
                     Active leak, burst pipe, sewer backup, or no hot water in {c.name}?
                   </p>
                   <p className="mt-0.5 text-sm text-muted">
-                    Local on-call technicians are ready to dispatch with 45–90 minute average response time across all {c.name} neighborhoods.
+                    Shut off the main water valve first, then call. We connect you with an independent, licensed plumber who serves your {c.name} ZIP code; arrival time depends on the plumber's schedule.
                   </p>
                 </div>
                 <a
@@ -164,38 +164,42 @@ export default async function CityPage({ params }: P) {
               )}
             </div>
 
-            {/* Transparent Pricing Estimates */}
+            {/* What affects the quote (factors only; the plumber sets the price) */}
             <div className="card p-6">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal-tint text-teal-deep">
                   <Icon name="check" className="h-5 w-5" />
                 </span>
                 <div>
-                  <h2 className="text-xl font-semibold">Estimated plumbing rates in {c.name}</h2>
-                  <p className="text-xs text-muted">Transparent pricing with written quotes before work begins</p>
+                  <h2 className="text-xl font-semibold">What affects the quote in {c.name}</h2>
+                  <p className="text-xs text-muted">Caliche is a referral service: the independent plumber you hire sets the price after seeing the job</p>
                 </div>
               </div>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Plumbing costs depend on the diagnosis, parts, and whether emergency off-hours service is required. Every technician provides a clear, upfront quote before starting repairs.
+                No honest quote is possible before diagnosis, because the same symptom can be a small repair or a bigger one. These are the factors that move a {c.name} quote up or down, and what to ask so two quotes can be compared fairly.
               </p>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {[
-                  { service: "Drain Cleaning & Clog Clearing", range: "$175 – $375", detail: "Main lines, kitchen sinks, showers & toilet augering" },
-                  { service: "Water Heater Repair & Flush", range: "$195 – $485", detail: "Thermostats, heating elements, valves & anode rods" },
-                  { service: "Water Heater Replacement", range: "$1,350 – $2,950", detail: "Tank & tankless units with disposal, expansion tank & permit" },
-                  { service: "Slab & Hidden Leak Detection", range: "$275 – $650", detail: "Acoustic, electronic & thermal imaging non-destructive scan" },
-                  { service: "Sewer Camera Inspection", range: "$185 – $395", detail: "Full HD video recording with root, break & slope evaluation" },
-                  { service: "Whole-House Repiping", range: "$3,800 – $8,500+", detail: "PEX or copper conversion with permits & drywall patching" },
+                  { factor: "Age of the home", detail: prof ? `Housing age in the covered ZIP codes (see the Census breakdown above) hints at pipe material: galvanized and cast iron in older homes, copper or PEX in newer ones.` : "Older homes are more likely to have galvanized supply pipe and cast iron drains, which can turn a small repair into a bigger job." },
+                  { factor: "Pipe material and condition", detail: "Galvanized, polybutylene, pinholed copper and scaled cast iron each change the repair method, the parts needed and how much pipe has to be replaced." },
+                  { factor: "Access", detail: "A leak under a slab, inside a finished wall or under a driveway takes more labor to reach than one at an exposed fixture or cleanout." },
+                  { factor: "Permits and code items", detail: c.permits ? `Water heater swaps, repipes, sewer replacements and gas work in ${c.name} usually need permits and inspection; whether they are included should be in the written quote.` : "Water heater swaps, repipes, sewer replacements and gas work usually need permits and inspection; whether they are included should be in the written quote." },
+                  { factor: "Parts and equipment", detail: "Tank size and fuel, valve and fixture quality, and whether code items like an expansion tank or pan are needed all change the parts side of the quote." },
+                  { factor: "Timing", detail: "After-hours and weekend emergency work, and jobs that cannot wait for parts to be ordered, generally cost more than scheduled weekday work." },
                 ].map((item) => (
-                  <div key={item.service} className="rounded-xl border border-line p-3.5 bg-canvas/40">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-semibold">{item.service}</span>
-                      <span className="text-sm font-bold text-teal-deep tabular-nums whitespace-nowrap">{item.range}</span>
-                    </div>
+                  <div key={item.factor} className="rounded-xl border border-line p-3.5 bg-canvas/40">
+                    <span className="text-sm font-semibold">{item.factor}</span>
                     <p className="mt-1 text-xs text-muted">{item.detail}</p>
                   </div>
                 ))}
               </div>
+              <p className="mt-4 text-sm text-muted">
+                Read the factor guides before you call: <Link href={routes.guide("what-affects-a-plumbers-quote")} className="link">what affects a plumber&apos;s quote</Link>,{" "}
+                <Link href={routes.guide("water-heater-replacement-cost-factors")} className="link">water heater replacement cost factors</Link>,{" "}
+                <Link href={routes.guide("drain-cleaning-cost-factors")} className="link">drain cleaning cost factors</Link>,{" "}
+                <Link href={routes.guide("sewer-line-repair-cost-factors")} className="link">sewer line repair cost factors</Link> and{" "}
+                <Link href={routes.guide("emergency-plumber-cost-factors")} className="link">emergency plumber cost factors</Link>.
+              </p>
             </div>
 
             <div>
@@ -279,7 +283,7 @@ export default async function CityPage({ params }: P) {
                 ...(county ? [{ term: "County", detail: county }] : []),
                 ...(nearby.length ? [{ term: "Nearest covered cities", detail: nearby.map((n) => n.name).join(", ") }] : []),
                 { term: "Coverage area", detail: `${c.zips.length} ZIP codes` },
-                { term: "Dispatch hours", detail: "24/7 Emergency & scheduled service" },
+                { term: "How it works", detail: "Referral service: independent local plumbers quote and do the work" },
               ]}
             />
 
