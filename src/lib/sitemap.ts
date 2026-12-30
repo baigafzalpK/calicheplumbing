@@ -46,7 +46,7 @@ export function urlsForGroup(group: SitemapGroup): IndexUrl[] {
       return [
         { path: routes.services(), lastmod: dates.services, group: "services", title: "Plumbing services" },
         { path: routes.emergency(), lastmod: dates.services, group: "services", title: "Emergency plumbing" },
-        ...categories.map((c) => ({ path: routes.category(c.slug), lastmod: "2026-10-14", group: "services" as const, title: c.name })),
+        ...categories.map((c) => ({ path: routes.category(c.slug), lastmod: "2026-12-30", group: "services" as const, title: c.name })),
         ...publishedServices.map((s) => ({ path: routes.service(s.slug), lastmod: s.updated, group: "services" as const, title: s.name })),
       ];
     case "states":
@@ -55,7 +55,7 @@ export function urlsForGroup(group: SitemapGroup): IndexUrl[] {
         ...stateFacts.map((s) => ({ path: routes.state(s.slug), lastmod: dates.locations, group: "states" as const, title: s.name })),
       ];
     case "counties":
-      return allCounties().map((c) => ({ path: routes.county(c.stateSlug, c.slug), lastmod: "2026-10-06", group: "counties" as const, title: `${c.name}, ${c.state.abbr}` }));
+      return allCounties().map((c) => ({ path: routes.county(c.stateSlug, c.slug), lastmod: "2026-12-30", group: "counties" as const, title: `${c.name}, ${c.state.abbr}` }));
     case "cities":
       return indexableCities().map((c) => ({ path: routes.city(c.stateSlug, c.slug), lastmod: c.updated, group: "cities" as const, title: c.name }));
     case "city-services":

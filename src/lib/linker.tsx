@@ -5,6 +5,14 @@ import { routes } from "./routes";
 // Contextual internal links: topic -> owning page, first mention only, no self-links, capped per page.
 const TOPICS: [RegExp, string][] = [
   [/\bslab leaks?\b/i, routes.service("slab-leak-detection")],
+  [/\bhydro[- ]?jet(?:ting)?\b/i, routes.service("hydro-jetting")],
+  [/\bleak detection\b/i, routes.service("leak-detection")],
+  [/\btoilet (?:repair|running|leaking|clogged?)\b|\brunning toilet\b/i, routes.service("toilet-repair")],
+  [/\bwhat affects a plumber'?s quote\b/i, routes.guide("what-affects-a-plumbers-quote")],
+  [/\bwater heater replacement cost\b/i, routes.guide("water-heater-replacement-cost-factors")],
+  [/\bsewer line repair cost\b/i, routes.guide("sewer-line-repair-cost-factors")],
+  [/\bdrain cleaning cost\b/i, routes.guide("drain-cleaning-cost-factors")],
+  [/\bemergency plumber cost\b/i, routes.guide("emergency-plumber-cost-factors")],
   [/\breroute[sd]?\b/i, routes.service("slab-leak-repair")],
   [/\bpinhole(?: leaks?)?\b/i, routes.service("pinhole-leak-repair")],
   [/\bpolybutylene\b/i, routes.service("polybutylene-replacement")],

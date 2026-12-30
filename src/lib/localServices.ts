@@ -29,7 +29,7 @@ export type LocalServicePage = {
   updated: string;
 };
 
-const U = "2026-10-14";
+const U = "2026-12-30";
 const pct = (n: number) => `${Math.round(n)}%`;
 const ord = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
 
@@ -101,7 +101,7 @@ const DEFS: Def[] = [
         { term: "Single-family detached", detail: ctx.p.detached != null ? pct(ctx.p.detached) : "n/a" },
       ],
       faqs: [
-        { q: `Who does whole-house repiping and water line upgrades in ${ctx.c.name}?`, a: `Caliche Plumbing connects homeowners across ${ctx.c.name} with licensed, vetted repiping contractors specializing in whole-house PEX and copper conversions with permits and drywall patching.` },
+        { q: `Who does whole-house repiping and water line upgrades in ${ctx.c.name}?`, a: `Caliche Plumbing connects homeowners across ${ctx.c.name} with licensed repiping contractors specializing in whole-house PEX and copper conversions with permits and drywall patching.` },
         { q: `How common is galvanized pipe in ${ctx.c.name}?`, a: `It's likely in many of the ${pct(old(ctx.p))} of local homes built before 1960 that haven't been repiped. Check where the main enters the house: galvanized is dull gray steel with threaded joints, and a magnet sticks to it.` },
       ],
       related: ["sewer-camera-inspection", "pinhole-leak-repair", "main-water-line-repair"],
@@ -201,7 +201,7 @@ const DEFS: Def[] = [
           { term: "Built 2000 or later", detail: pct(p.built.y2000p) },
         ],
         faqs: [
-          { q: `Can I get same-day water heater replacement in ${ctx.c.name}?`, a: `Yes, licensed plumbing contractors in ${ctx.c.name} offer same-day gas, electric, and tankless water heater replacements, including code upgrades, expansion tanks, and old unit disposal.` },
+          { q: `How fast can a water heater be replaced in ${ctx.c.name}?`, a: `It depends on the plumber's schedule and whether the right unit is in stock. A like-for-like tank swap is usually the quickest; tankless conversions and code upgrades (expansion tank, venting, gas line size) take more planning. Ask about timing when you get the written quote.` },
           { q: `Should I replace my ${ctx.c.name} water heater with the same fuel?`, a: `Usually, because switching fuels means new gas, venting or electrical work. In ${ctx.c.name}, where ${pct(Math.max(p.heat.gas, p.heat.electric))} of homes use ${fuel} heat, a like-for-like ${fuel} tank is the simplest swap.` },
         ],
         related: ["water-heater-flush", "tankless-water-heaters", "hot-water-recirculation"],
@@ -234,7 +234,7 @@ const DEFS: Def[] = [
         { term: "Single-family detached", detail: ctx.p.detached != null ? pct(ctx.p.detached) : "n/a" },
       ],
       faqs: [
-        { q: `Who fixes frozen or burst pipes in ${ctx.c.name}?`, a: `Licensed emergency plumbers in our network provide fast 24/7 response for frozen, cracked, and burst pipe repairs across ${ctx.c.name}. Shut off your main valve and call for emergency dispatch.` },
+        { q: `Who fixes frozen or burst pipes in ${ctx.c.name}?`, a: `Shut off your main valve first, then call (831) 257-8139. Caliche connects you with an independent, licensed plumber who serves your ${ctx.c.name} ZIP code; arrival time depends on that plumber's schedule.` },
         { q: `What should I do before leaving my ${ctx.c.name} home in winter?`, a: "Keep the heat at 55 °F or higher, open sink cabinets on exterior walls, disconnect hoses, and for a long trip shut off the main and drain the lines." },
       ],
       related: ["sump-pump-installation", "pinhole-leak-repair", "whole-house-repiping"],
@@ -264,7 +264,7 @@ const DEFS: Def[] = [
         { term: "Built before 1980", detail: pct(pre80(ctx.p)) },
       ],
       faqs: [
-        { q: `Who provides emergency sump pump installation and replacement in ${ctx.c.name}?`, a: `Caliche Plumbing connects ${ctx.c.name} residents with 24/7 licensed plumbing contractors for primary submersible sump pumps, battery backup installations, and check valve replacements.` },
+        { q: `Who provides emergency sump pump installation and replacement in ${ctx.c.name}?`, a: `Caliche Plumbing connects ${ctx.c.name} residents with independent, licensed plumbing contractors for primary submersible sump pumps, battery backup installations, and check valve replacements.` },
         { q: `Do ${ctx.c.name} homes need a backup sump pump?`, a: "If your basement is finished or the pump runs often in storms, a backup is worth it, because power outages and heavy rain tend to arrive together." },
       ],
       related: ["frozen-pipe-repair", "sewer-line-repair", "drain-cleaning"],
@@ -325,7 +325,7 @@ const DEFS: Def[] = [
         { term: "Built before 1980", detail: pct(pre80(ctx.p)) },
       ],
       faqs: [
-        { q: `Who handles emergency gas line repair and installation in ${ctx.c.name}?`, a: `Once your utility or 911 has secured the area, Caliche Plumbing connects you with licensed gas-certified plumbers in ${ctx.c.name} for leak repair, pressure testing, and appliance hookups.` },
+        { q: `Who handles emergency gas line repair and installation in ${ctx.c.name}?`, a: `Once your utility or 911 has secured the area, Caliche Plumbing connects you with licensed plumbers who work on gas lines in ${ctx.c.name} for leak repair, pressure testing, and appliance hookups.` },
         { q: `Who do I call if I smell gas in ${ctx.c.name}?`, a: "Leave the house first, then call 911 or your gas utility's emergency line from outside. Don't use switches or phones inside." },
       ],
       related: ["gas-appliance-hookup", "water-heater-replacement", "tankless-water-heaters"],
@@ -376,25 +376,25 @@ function withStateNote<T extends { sections: { heading: string; paras: string[] 
 }
 
 function formatCatTitle(name: string, label: string): string {
-  const withSuffix = `${name} in ${label} | 24/7 Licensed Pros`;
+  const withSuffix = `${name} in ${label} | Local Plumbers`;
   if (withSuffix.length <= 60) return withSuffix;
-  const compact = `${name} in ${label} | 24/7 Service`;
+  const compact = `${name} in ${label}`;
   return compact.length <= 60 ? compact : `${name} in ${label}`;
 }
 
 function formatCatDesc(name: string, label: string): string {
-  return `Reliable ${name.toLowerCase()} in ${label}. Call (831) 257-8139 for 24/7 emergency service, licensed local plumbers & upfront flat rates. Fast dispatch today!`.slice(0, 158);
+  return `${name} in ${label}: signs, process and cost factors. We connect you with independent, licensed local plumbers. Call (831) 257-8139.`.slice(0, 158);
 }
 
 function formatLocalTitle(name: string, label: string): string {
-  const withSuffix = `${name} in ${label} | Fast 24/7 Service`;
+  const withSuffix = `${name} in ${label} | Local Plumbers`;
   if (withSuffix.length <= 60) return withSuffix;
-  const compact = `${name} in ${label} | 24/7 Plumber`;
+  const compact = `${name} in ${label}`;
   return compact.length <= 60 ? compact : `${name} in ${label}`;
 }
 
 function formatLocalDesc(name: string, label: string): string {
-  return `Need ${name.toLowerCase()} in ${label}? Call (831) 257-8139 for 24/7 emergency service, licensed local plumbers & upfront quotes. Free estimates, fast local dispatch!`.slice(0, 158);
+  return `${name} in ${label}: signs, process and cost factors. We connect you with independent, licensed local plumbers. Call (831) 257-8139.`.slice(0, 158);
 }
 
 function categoryPage(ctx: Ctx, member: Def): Omit<LocalServicePage, "stateSlug" | "citySlug" | "updated"> {
@@ -406,7 +406,7 @@ function categoryPage(ctx: Ctx, member: Def): Omit<LocalServicePage, "stateSlug"
     slug: cat.slug,
     kind: "category",
     name: cat.name,
-    h1: `24/7 ${cat.name} in ${ctx.label}`,
+    h1: `${cat.name} in ${ctx.label}`,
     seoTitle: formatCatTitle(cat.name, ctx.label),
     metaDescription: formatCatDesc(cat.name, ctx.label),
     answer: `${cat.blurb} ${b.answer}`,

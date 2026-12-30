@@ -8,7 +8,7 @@ import type { RawPlace } from "./geo";
 // structure type and tenure (Census ACS for those ZIPs), and the state record. Sections are chosen by the
 // numbers, so two cities only share a section when their data actually says the same thing.
 
-const U = "2026-10-05";
+const U = "2026-12-30";
 const fmt = (n: number) => n.toLocaleString("en-US");
 const round = (n: number, to: number) => Math.round(n / to) * to;
 const approx = (n: number) => (n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)} million` : n >= 10_000 ? fmt(round(n, 1000)) : fmt(round(n, 100)));
@@ -129,8 +129,8 @@ function faqsFor(name: string, label: string, p: PlaceProfile, f: StateFact): Fa
       a: f.licensing,
     },
     {
-      q: `How quickly can an emergency plumber arrive in ${name}?`,
-      a: `Emergency plumbing dispatches are prioritized 24/7 across ${name} and surrounding ZIP codes. For active line breaks, sewer back-ups, or gas smell emergencies, local dispatch aims for 45 to 90 minute arrival times. While waiting for a technician, immediately shut off your main water valve (typically near the water meter, street curb, or basement) to prevent structural flooding.`,
+      q: `What should I do first in a plumbing emergency in ${name}?`,
+      a: `Shut off your main water valve first (typically near the water meter, street curb, or basement) to stop flooding, then call (831) 257-8139. Caliche is a referral service: we connect you with an independent, licensed plumber who serves your ${name} ZIP code, and arrival time depends on that plumber's schedule. If you smell gas, leave and call the gas utility or 911 from outside.`,
     },
     {
       q: `Do homes in ${name} need a water softener or filtration system?`,
@@ -145,16 +145,16 @@ function faqsFor(name: string, label: string, p: PlaceProfile, f: StateFact): Fa
     },
   ];
   faqs.push({
-    q: `How much do plumbers charge in ${name}?`,
-    a: `Plumbing rates in ${name} depend on the issue: standard drain cleaning or minor leak repairs typically run $175 to $375, while water heater replacements and sewer line fixes range from $1,350 to $3,500+. Every service call begins with an on-site evaluation and a clear, written flat-rate quote before any work starts—with no hidden travel fees.`,
+    q: `What affects a plumber's quote in ${name}?`,
+    a: `The plumber you hire sets the price after diagnosis, so no honest figure exists before the job is seen. In ${name} the quote usually turns on the age of the home and its pipe material, access (slab, finished walls, driveway), parts and equipment, whether permits and inspection are needed, and whether the work is scheduled or after-hours emergency work. Ask for the quote in writing, with permits, patching and disposal spelled out, before work begins.`,
   });
   faqs.push({
-    q: `Are plumbers dispatched in ${name} licensed and insured?`,
-    a: `Yes. All technicians connected through our network in ${name} and throughout ${f.name} maintain active state plumbing licenses, full liability insurance, and worker's compensation coverage. All installations comply with local municipal building and plumbing codes.`,
+    q: `How do I check a plumber's license in ${name}?`,
+    a: `${f.licensing} Caliche Plumbing is a referral service and does not perform plumbing work, so verify the contractor's license (and insurance, if you want it) with the licensing authority before work begins, and get the quote in writing.`,
   });
   faqs.push({
-    q: `Do you provide plumbing services on weekends and holidays in ${name}?`,
-    a: `Yes, emergency plumbing teams are on standby 24/7/365 across ${name} and surrounding ZIP codes. For burst pipes, sewer backups, gas leaks, or water heater failures, call (831) 257-8139 anytime for immediate dispatch.`,
+    q: `Can I request a plumber on weekends and holidays in ${name}?`,
+    a: `Yes, you can call (831) 257-8139 any time, including weekends and holidays. We connect you with an independent, licensed plumber who serves your ${name} ZIP code; whether they can come out the same day depends on their schedule. After-hours emergency work generally costs more than scheduled weekday work, so ask about that before approving the quote.`,
   });
   const fuel = p.heat.gas >= p.heat.electric ? "utility gas" : "electricity";
   faqs.push({
@@ -185,7 +185,7 @@ export function composeCity(
   const intro = [
     `${raw.name}${county ? ` is located in ${county}, ${f.name}` : `, ${f.name}`}. About ${approx(p.pop)} residents live across the ${zipWord} we cover, spanning roughly ${approx(p.units)} homes${p.detached != null ? `, ${pct(p.detached)} of them single-family detached properties` : ""}.`,
     `The largest share of residential properties was built ${d.key === "y2000p" ? "in 2000 or later" : d.key === "pre1940" ? "before 1940" : `between ${d.label.replace("–", " and ")}`} (${pct(d.share)}), which directly influences the most frequent plumbing vulnerabilities in the area.`,
-    `Local service is on call 24 hours a day, 7 days a week for immediate emergency response—including burst pipes, main line clogs, water heater leaks, and sewer backups. Every dispatch connects you with verified state-licensed plumbers who provide upfront written estimates before any work begins.`,
+    `Caliche Plumbing is a referral service: one call connects you with an independent, licensed plumber who serves your ZIP code for burst pipes, main line clogs, water heater leaks, sewer backups and everyday repairs. The plumber diagnoses the problem, quotes in writing and does the work.`,
   ].join(" ");
 
   const housingNotes = [
@@ -195,7 +195,7 @@ export function composeCity(
       : p.built.y2000p >= 35
         ? "With more than a third of homes built in 2000 or later, supply plumbing is mostly modern PEX or CPVC. Routine service calls in these newer builds typically center on water heater maintenance (tanks approaching their 8–12 year lifespan), thermal expansion tanks, pressure-reducing valves (PRVs), and whole-home filtration systems."
         : "Most homes date from the 1960s to 1990s—an era where original copper supply lines, cast iron drain stacks, and pressure regulators are now reaching the end of their operational lifespan. Frequent calls involve pinhole leak repairs, shutoff valve replacements, and drain line servicing.",
-    near.length ? `Emergency plumbing crews are positioned to service ${raw.name} and surrounding communities such as ${near.join(", ")} with rapid 45–90 minute average dispatch times.` : "",
+    near.length ? `Coverage also extends to nearby communities such as ${near.join(", ")}; check your ZIP code to confirm a plumber serves your address.` : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -209,7 +209,7 @@ export function composeCity(
           ? `Water in ${f.name} is moderately hard (3.5–7 grains per gallon). Mineral spotting is common on glassware and shower enclosures. Routine water heater flushes help prevent sediment accumulation.`
           : `Water in ${f.name} is naturally soft (under 3.5 grains per gallon). Mineral scale is minimal, though plumbing lines should be monitored for neutral pH to prevent pinhole corrosion in copper piping.`;
 
-  const permitsDesc = `${f.licensing} In ${raw.name}${county ? ` and throughout ${county}` : ""}, permits and code inspections are typically mandated by municipal building inspection departments for water heater installations, whole-home repiping, sewer lateral replacements, and gas line modifications. All contracted plumbers pull required permits and schedule inspections to ensure complete homeowner protection, insurance compliance, and local plumbing code adherence.`;
+  const permitsDesc = `${f.licensing} In ${raw.name}${county ? ` and throughout ${county}` : ""}, permits and code inspections are typically mandated by municipal building inspection departments for water heater installations, whole-home repiping, sewer lateral replacements, and gas line modifications. Ask the plumber you hire whether permits and inspection are included in the written quote, and verify their license with the licensing authority before work begins.`;
 
   const popular = [...new Set([...issues.map((i) => i.service), "water-heater-replacement", "drain-cleaning", "main-water-line-repair", "sewer-line-repair"])].slice(0, 8);
 
