@@ -34,7 +34,7 @@ export const categoryIntro: Record<string, { lead: string; when: string[]; faqs:
   "pressure-supply": {
     lead: "The main line and pressure regulator control everything downstream. High pressure wears out fixtures and appliances; a leaking main line wastes water and money before it surfaces.",
     when: ["Banging pipes", "A dripping water heater relief valve", "A soggy patch in the yard", "Low pressure throughout the house"],
-    faqs: [{ q: "What water pressure is too high?", a: "Most plumbing codes cap household pressure at 80 psi. A $10 gauge on a hose bib tells you where yours is." }],
+    faqs: [{ q: "What water pressure is too high?", a: "Most plumbing codes cap household pressure at 80 psi. An inexpensive pressure gauge on a hose bib tells you where yours is." }],
   },
   "irrigation-backflow": {
     lead: "Backflow assemblies keep irrigation water out of the drinking supply and many water providers require yearly tests. Pressurized irrigation mainlines leak around the clock until they're found.",
@@ -55,6 +55,11 @@ export const categoryIntro: Record<string, { lead: string; when: string[]; faqs:
     lead: "Cold climates bring frozen and burst pipes; basements and high water tables need sump pumps. Both are about keeping water where it belongs when the weather turns.",
     when: ["No water from a faucet on a freezing morning", "Water dripping after a cold night", "A sump pump that runs constantly", "Water in the basement after heavy rain"],
     faqs: [{ q: "What's the first step for a burst pipe?", a: "Shut off the main water valve, then turn off power to anything near the water and call a plumber." }],
+  },
+  fixtures: {
+    lead: "Everyday fixture problems waste more water than most homeowners expect: a running toilet can waste thousands of gallons a month, and a failed wax ring seal leaks into the subfloor with every flush. Diagnosis separates tank parts, seals and drain clogs before anything is replaced.",
+    when: ["A toilet that runs on and off by itself", "Water pooling at the base of a toilet", "A rocking bowl or sewer smell near the toilet", "Weak flushes or repeat clogs in one toilet"],
+    faqs: [{ q: "Is water at the base of a toilet urgent?", a: "Yes. It usually means the wax ring seal has failed, and every flush sends water into the floor structure. The toilet is pulled, the flange and subfloor checked, and the toilet reset on a new seal." }],
   },
 };
 
