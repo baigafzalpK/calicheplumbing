@@ -24,11 +24,11 @@ type P = { params: Promise<{ state: string }> };
 
 export async function generateMetadata({ params }: P) {
   const st = getStateView((await params).state)!;
-  const candidate = `Licensed Plumbers in ${st.name} | 24/7 Statewide Emergency Service`;
-  const title = candidate.length <= 60 ? candidate : `Plumbers in ${st.name} | 24/7 Licensed Service`;
+  const candidate = `Plumbers in ${st.name} | Local Plumbing Help`;
+  const title = candidate.length <= 60 ? candidate : `Plumbers in ${st.name}`;
   return pageMeta({
     title,
-    description: `Find top-rated licensed plumbers across ${st.name}. Call (831) 257-8139 for fast 24/7 emergency service in ${st.coveredPlaces.toLocaleString("en-US")} cities. Upfront quotes & verified licenses!`.slice(0, 158),
+    description: `We connect ${st.name} homeowners with independent, licensed plumbers in ${st.coveredPlaces.toLocaleString("en-US")} covered cities and towns. Call (831) 257-8139 or check your ZIP code.`.slice(0, 158),
     path: routes.state(st.slug),
   });
 }
@@ -103,7 +103,7 @@ export default async function StatePage({ params }: P) {
       <Hero
         crumbs={crumbs}
         eyebrow={`${st.region} · ${st.coveredPlaces.toLocaleString("en-US")} covered cities and towns`}
-        title={`Licensed 24/7 Plumbers in ${st.name}`}
+        title={`Plumbers in ${st.name}`}
         lead={
           <p>
             {st.curated?.intro ??
@@ -111,9 +111,9 @@ export default async function StatePage({ params }: P) {
           </p>
         }
         facts={[
-          "24/7 Statewide Coverage",
-          "Licensed & Insured Techs",
-          "Upfront Flat Rates",
+          "Independent, licensed local plumbers",
+          "Written quote from the plumber before work",
+          "Emergency calls answered 24/7",
           freezeLabel[st.freeze],
         ]}
         aside={
